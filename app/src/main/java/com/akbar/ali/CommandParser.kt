@@ -20,6 +20,9 @@ sealed class AliCommand {
     object SwitchToAli : AliCommand()
     object SwitchToRabiya : AliCommand()
     object Stop : AliCommand()
+    object Paheli : AliCommand()
+    object Joke : AliCommand()
+    object Gaana : AliCommand()
     data class Unknown(val raw: String) : AliCommand()
 }
 
@@ -48,6 +51,11 @@ object CommandParser {
         // Kirdaar badlo
         if (s.contains("rabiya") && (s.contains("bulao") || s.contains("baat"))) return AliCommand.SwitchToRabiya
         if (s.contains("ali") && (s.contains("bulao") || s.contains("baat"))) return AliCommand.SwitchToAli
+
+        // Zoya andaaz: paheli, joke, gaana
+        if (s.contains("paheli")) return AliCommand.Paheli
+        if (s.contains("joke") || s.contains("hasao") || s.contains("latifa")) return AliCommand.Joke
+        if (s.contains("gaana") || s.contains("gana") || s.contains("naat")) return AliCommand.Gaana
 
         // Ruko
         if (s == "band karo" || s == "so jao" || s == "ruk jao") return AliCommand.Stop

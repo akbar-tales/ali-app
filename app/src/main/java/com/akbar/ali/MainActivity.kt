@@ -194,6 +194,9 @@ class MainActivity : AppCompatActivity() {
             is AliCommand.Torch -> setTorch(command.on)
             is AliCommand.Timer -> setTimer(command.minutes)
             is AliCommand.ReadScreen -> readScreen()
+            is AliCommand.Paheli -> say("Boss, paheli suno. Woh kya hai jis ke paon nahi, phir bhi chalta rehta hai, haath nahi phir bhi sab pakad leta hai? Jawab hai ghadi, waqt ko pakad leti hai. Ha ha ha! Maza aaya Boss?")
+            is AliCommand.Joke -> say("Boss, suno. Teacher ne poocha, sab se tez kya hai? Bachay ne kaha, bijli ka bill, aata hai aur hosh uda deta hai. Ha ha ha!")
+            is AliCommand.Gaana -> { openAppByName("youtube"); say("Boss, YouTube khol diya. Gaana ya naat bolo, chala dunga.") }
             is AliCommand.Unknown -> say(
                 "Maaf karna Akbar, samajh nahi aaya. Aise bolo: WhatsApp kholo, Send dabao, ya Torch jalao."
             )

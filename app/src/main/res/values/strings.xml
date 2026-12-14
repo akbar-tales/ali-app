@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Ali</string>
+    <string name="accessibility_label">Ali — screen madad</string>
+    <string name="accessibility_description">Ali tumhari ijazat se screen dekh kar tumhare bole hue hukum par dabata, likhta aur scroll karta hai. Sirf apne phone par, sirf apni app ko ye ijazat do.</string>
+    <string name="greeting_ali">Assalam-o-Alaikum Akbar, main Ali hun. Hukum do.</string>
+    <string name="greeting_rabiya">Assalam-o-Alaikum Akbar, main Rabiya hun. Hukum do.</string>
+    <string name="sun_raha">Ji Akbar, sun raha hun</string>
+    <string name="sun_rahi">Ji Akbar, sun rahi hun</string>
+</resources>

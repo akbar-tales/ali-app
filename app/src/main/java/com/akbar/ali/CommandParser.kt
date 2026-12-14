@@ -1,0 +1,115 @@
+package com.akbar.ali
+
+/**
+ * Roman Urdu hukum samajhne wala parser.
+ * Akbar jaise bolta hai waisa samjhta hai: "whatsapp kholo", "send dabao",
+ * "likho salaam", "neeche karo", "torch jalao", "timer lagao paanch minute".
+ */
+sealed class AliCommand {
+    data class OpenApp(val appName: String) : AliCommand()
+    data class TapText(val text: String) : AliCommand()
+    data class TypeText(val text: String) : AliCommand()
+    data class Scroll(val down: Boolean) : AliCommand()
+    data class WhatsAppMessage(val number: String?, val message: String?) : AliCommand()
+    data class Call(val number: String) : AliCommand()
+    data class Torch(val on: Boolean) : AliCommand()
+    data class Timer(val minutes: Int) : AliCommand()
+    object GoBack : AliCommand()
+    object GoHome : AliCommand()
+    object ReadScreen : AliCommand()
+    object SwitchToAli : AliCommand()
+    object SwitchToRabiya : AliCommand()
+    object Stop : AliCommand()
+    data class Unknown(val raw: String) : AliCommand()
+}
+
+object CommandParser {
+
+    private val numberWords = mapOf(
+        "ek" to 1, "do" to 2, "teen" to 3, "char" to 4, "chaar" to 4,
+        "paanch" to 5, "panch" to 5, "chhe" to 6, "saat" to 7, "aath" to 8,
+        "nau" to 9, "das" to 10, "pandrah" to 15, "bees" to 20, "tees" to 30
+    )
+
+    private fun clean(raw: String): String =
+        raw.lowercase()
+            .replace(Regex("[.,!?]"), " ")
+            .replace(Regex("\\s+"), " ")
+            .trim()
+            // aam spelling farq
+            .replace("watsap", "whatsapp").replace("whats app", "whatsapp")
+            .replace("kol do", "kholo").replace("khol do", "kholo")
+            .replace("kro", "karo").replace("msg", "message")
+
+    fun parse(rawInput: String): AliCommand {
+        val s = clean(rawInput)
+        if (s.isEmpty()) return AliCommand.Unknown(rawInput)
+
+        // Kirdaar badlo
+        if (s.contains("rabiya") && (s.contains("bulao") || s.contains("baat"))) return AliCommand.SwitchToRabiya
+        if (s.contains("ali") && (s.contains("bulao") || s.contains("baat"))) return AliCommand.SwitchToAli
+
+        // Ruko
+        if (s == "band karo" || s == "so jao" || s == "ruk jao") return AliCommand.Stop
+
+        // Screen dekho / parho
+        if (s.contains("screen") && (s.contains("dekho") || s.contains("parho") || s.contains("batao")))
+            return AliCommand.ReadScreen
+
+        // Torch
+        if (s.contains("torch") || s.contains("batti")) {
+            return AliCommand.Torch(on = !(s.contains("band") || s.contains("buja") || s.contains("off")))
+        }
+
+        // Timer
+        if (s.contains("timer") || s.contains("alarm")) {
+            val mins = Regex("(\\d+)").find(s)?.groupValues?.get(1)?.toIntOrNull()
+                ?: numberWords.entries.firstOrNull { s.contains(it.key) }?.value
+                ?: 5
+            return AliCommand.Timer(mins)
+        }
+
+        // Call
+        if (s.contains("call")) {
+            val number = Regex("[0-9+]{7,}").find(s.replace(" ", ""))?.value
+            if (number != null) return AliCommand.Call(number)
+        }
+
+        // WhatsApp message: "whatsapp par message bhejo 0300... salaam"
+        if (s.contains("whatsapp") && s.contains("message")) {
+            val number = Regex("[0-9+]{7,}").find(s.replace(" ", ""))?.value
+            val msg = s.substringAfter("bhejo", "").trim()
+                .replace(Regex("[0-9+]{7,}"), "").trim()
+                .ifEmpty { null }
+            return AliCommand.WhatsAppMessage(number, msg)
+        }
+
+        // Likhna: "likho <baat>"
+        if (s.startsWith("likho ") || s.startsWith("type karo ")) {
+            val text = s.removePrefix("likho ").removePrefix("type karo ").trim()
+            if (text.isNotEmpty()) return AliCommand.TypeText(text)
+        }
+
+        // Scroll
+        if (s.contains("neeche") || s.contains("scroll down")) return AliCommand.Scroll(down = true)
+        if (s.contains("upar") || s.contains("scroll up")) return AliCommand.Scroll(down = false)
+
+        // Wapas / Home
+        if (s.contains("wapas") || s.contains("back")) return AliCommand.GoBack
+        if (s.contains("home")) return AliCommand.GoHome
+
+        // Dabana: "<lafz> dabao" / "<lafz> par click karo"
+        Regex("^(.+?) (dabao|par click karo|click karo)$").find(s)?.let {
+            val target = it.groupValues[1].trim()
+            if (target.isNotEmpty()) return AliCommand.TapText(target)
+        }
+
+        // App kholna: "<app> kholo"
+        Regex("^(.+?) kholo$").find(s)?.let {
+            val app = it.groupValues[1].trim()
+            if (app.isNotEmpty()) return AliCommand.OpenApp(app)
+        }
+
+        return AliCommand.Unknown(rawInput)
+    }
+}

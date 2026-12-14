@@ -2,7 +2,7 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#050B14"
+    android:background="#FFF0F5"
     android:gravity="center_horizontal"
     android:orientation="vertical"
     android:padding="24dp">
@@ -13,7 +13,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="24dp"
         android:text="ALI"
-        android:textColor="#7FE7FF"
+        android:textColor="#D81B60"
         android:textSize="40sp"
         android:textStyle="bold" />
 
@@ -23,8 +23,8 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
         android:gravity="center"
-        android:text="Assalam-o-Alaikum Akbar"
-        android:textColor="#D6F4FF"
+        android:text="Good morning, Boss"
+        android:textColor="#880E4F"
         android:textSize="18sp" />
 
     <!-- Bara gola button: dabao aur bolo -->
@@ -34,7 +34,7 @@
         android:layout_height="180dp"
         android:layout_marginTop="40dp"
         android:background="@drawable/orb"
-        android:text="BOLO"
+        android:text="LISTENING..."
         android:textColor="#FFFFFF"
         android:textSize="22sp"
         android:textStyle="bold" />
@@ -71,7 +71,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="24dp"
         android:gravity="center"
-        android:text="Misaal: WhatsApp kholo · Send dabao · Likho salaam · Neeche karo · Torch jalao · Screen dekho"
-        android:textColor="#8FB8C9"
+        android:text="End Session · Created by Akbar"
+        android:textColor="#AD1457"
         android:textSize="14sp" />
 </LinearLayout>

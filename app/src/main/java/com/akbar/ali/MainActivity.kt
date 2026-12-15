@@ -59,6 +59,19 @@ class MainActivity : AppCompatActivity() {
         findViewById<Button>(R.id.aliButton).setOnClickListener { switchPersona(rabiya = false) }
         findViewById<Button>(R.id.rabiyaButton).setOnClickListener { switchPersona(rabiya = true) }
         findViewById<Button>(R.id.permissionsButton).setOnClickListener { requestPermissionsFlow() }
+        // Bara STOP: sab foran band
+        findViewById<Button>(R.id.stopButton).setOnClickListener {
+            voice.stop(); recognizer?.cancel(); recognizer?.stopListening()
+            stopService(Intent(this, FloatingService::class.java))
+            statusText.text = "Ruk gaya Boss. Jab chaho phir hukum do."
+        }
+        // Gemini key: sirf is phone me mehfooz, kahin nahi jati
+        val prefs = getSharedPreferences("ali_memory", MODE_PRIVATE)
+        val keyInput = findViewById<EditText>(R.id.geminiKeyInput)
+        keyInput.setText(prefs.getString("gemini_key", ""))
+        keyInput.setOnFocusChangeListener { _, hasFocus ->
+            if (!hasFocus) prefs.edit().putString("gemini_key", keyInput.text.toString().trim()).apply()
+        }
 
         // Pehli dafa mic ki ijazat mango
         if (ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO)
@@ -211,8 +224,8 @@ class MainActivity : AppCompatActivity() {
             }
             is AliCommand.GoBack -> { a11y?.goBack(); say("Wapas aa gaya.") }
             is AliCommand.GoHome -> { a11y?.goHome(); say("Home par aa gaya.") }
-            is AliCommand.WhatsAppMessage -> sendWhatsApp(command.number, command.message)
-            is AliCommand.Call -> makeCall(command.number)
+            is AliCommand.WhatsAppMessage -> confirmDanger("WhatsApp message bhejun?") { sendWhatsApp(command.number, command.message) }
+            is AliCommand.Call -> confirmDanger("Call karun?") { makeCall(command.number) }
             is AliCommand.Torch -> setTorch(command.on)
             is AliCommand.Timer -> setTimer(command.minutes)
             is AliCommand.ReadScreen -> readScreen()
@@ -223,6 +236,17 @@ class MainActivity : AppCompatActivity() {
                 "Maaf karna Akbar, samajh nahi aaya. Aise bolo: WhatsApp kholo, Send dabao, ya Torch jalao."
             )
         }
+    }
+
+    // Khatarnaak kaam se pehle Boss ki haan
+    private fun confirmDanger(question: String, action: () -> Unit) {
+        say("Boss, $question Haan kaho to karun.")
+        android.app.AlertDialog.Builder(this)
+            .setTitle("Boss, ijazat do")
+            .setMessage(question)
+            .setPositiveButton("Haan, karo") { _, _ -> action() }
+            .setNegativeButton("Nahi") { _, _ -> say("Theek hai Boss, nahi kiya.") }
+            .show()
     }
 
     private fun needAccessibility() {

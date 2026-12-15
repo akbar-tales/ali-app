@@ -235,6 +235,10 @@ class MainActivity : AppCompatActivity() {
                 prefs.edit().putString("seekha_hua", (old + "\n" + command.text).trim()).apply()
                 say("Seekh liya Boss, yaad rakh liya hai.")
             }
+            is AliCommand.Coding -> {
+                try { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://www.programiz.com/python-programming/online-compiler/"))) } catch (e: Exception) { }
+                say("Boss, coding ki jagah khol di. Bara code chahiye to Muse chat me bolo, wahan likh dunga.")
+            }
             is AliCommand.Paheli -> say("Boss, paheli suno. Woh kya hai jis ke paon nahi, phir bhi chalta rehta hai, haath nahi phir bhi sab pakad leta hai? Jawab hai ghadi, waqt ko pakad leti hai. Ha ha ha! Maza aaya Boss?")
             is AliCommand.Joke -> say("Boss, suno. Teacher ne poocha, sab se tez kya hai? Bachay ne kaha, bijli ka bill, aata hai aur hosh uda deta hai. Ha ha ha!")
             is AliCommand.Gaana -> { openAppByName("youtube"); say("Boss, YouTube khol diya. Gaana ya naat bolo, chala dunga.") }

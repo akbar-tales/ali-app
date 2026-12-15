@@ -23,6 +23,7 @@ sealed class AliCommand {
     object Paheli : AliCommand()
     object Joke : AliCommand()
     object Gaana : AliCommand()
+    object Coding : AliCommand()
     data class Seekho(val text: String) : AliCommand()
     data class Unknown(val raw: String) : AliCommand()
 }
@@ -54,6 +55,7 @@ object CommandParser {
         if (s.contains("ali") && (s.contains("bulao") || s.contains("baat"))) return AliCommand.SwitchToAli
 
         if (s.startsWith("seekho ") || s.startsWith("yaad rakho ")) return AliCommand.Seekho(s.substringAfter(" ").trim())
+        if (s.contains("coding") || s.contains("code likho")) return AliCommand.Coding
         // Zoya andaaz: paheli, joke, gaana
         if (s.contains("paheli")) return AliCommand.Paheli
         if (s.contains("joke") || s.contains("hasao") || s.contains("latifa")) return AliCommand.Joke

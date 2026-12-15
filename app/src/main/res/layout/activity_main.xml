@@ -78,4 +78,6 @@
         <EditText android:id="@+id/commandInput" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:hint="Yahan likho, Boss" android:textColor="#880E4F" />
         <Button android:id="@+id/sendButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="BHEJO" />
     </LinearLayout>
+    <Button android:id="@+id/stopButton" android:layout_width="match_parent" android:layout_height="64dp" android:layout_marginTop="16dp" android:background="#D32F2F" android:text="STOP - FORAN RUKO" android:textColor="#FFFFFF" android:textSize="20sp" android:textStyle="bold" />
+    <EditText android:id="@+id/geminiKeyInput" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:hint="Apni Gemini key yahan dalo (sirf tumhare phone me rahegi)" android:inputType="textPassword" android:textColor="#880E4F" />
 </LinearLayout>

@@ -9,7 +9,9 @@ import android.hardware.camera2.CameraManager
 import android.media.projection.MediaProjectionManager
 import android.net.Uri
 import android.media.MediaPlayer
+import android.net.Uri
 import android.os.Bundle
+import android.provider.Settings
 import android.os.Handler
 import android.os.Looper
 import android.provider.AlarmClock
@@ -68,6 +70,14 @@ class MainActivity : AppCompatActivity() {
             )
         }
         handler.postDelayed({ playClip(R.raw.ali_salam) }, 800)
+        // Kaam ke waqt chota gola: overlay ijazat ho to shuru karo
+        if (Settings.canDrawOverlays(this)) {
+            startService(Intent(this, FloatingService::class.java))
+        } else {
+            try {
+                startActivity(Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:$packageName")))
+            } catch (e: Exception) { }
+        }
     }
 
     override fun onDestroy() {

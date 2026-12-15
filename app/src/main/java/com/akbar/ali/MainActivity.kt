@@ -9,13 +9,11 @@ import android.hardware.camera2.CameraManager
 import android.media.projection.MediaProjectionManager
 import android.net.Uri
 import android.media.MediaPlayer
-import android.net.Uri
 import android.os.Bundle
 import android.provider.Settings
 import android.os.Handler
 import android.os.Looper
 import android.provider.AlarmClock
-import android.provider.Settings
 import android.speech.RecognitionListener
 import android.speech.RecognizerIntent
 import android.speech.SpeechRecognizer

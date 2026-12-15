@@ -36,8 +36,55 @@ object CommandParser {
         "nau" to 9, "das" to 10, "pandrah" to 15, "bees" to 20, "tees" to 30
     )
 
-    private fun clean(raw: String): String =
-        raw.lowercase()
+    // Urdu (ur-PK) awaaz pehchan Urdu script me likhti hai, Roman me nahi.
+    // Is liye pehle Urdu/Devanagari alfaaz ko Roman me badlo, warna har
+    // bola hua hukum "samajh nahi aya" ban jata hai.
+    private val scriptWords = listOf(
+        "واٹس ایپ" to "whatsapp", "व्हाट्सएप" to "whatsapp", "व्हाट्स एप" to "whatsapp",
+        "یوٹیوب" to "youtube", "यूट्यूब" to "youtube",
+        "فیس بک" to "facebook", "फेसबुक" to "facebook",
+        "انسٹاگرام" to "instagram", "इंस्टाग्राम" to "instagram",
+        "ٹک ٹاک" to "tiktok", "टिकटॉक" to "tiktok",
+        "کیپ کٹ" to "capcut", "कैपकट" to "capcut",
+        "کروم" to "chrome", "क्रोम" to "chrome",
+        "گیلری" to "gallery", "गैलरी" to "gallery",
+        "سیٹنگز" to "settings", "सेटिंग्स" to "settings", "सेटिंग" to "settings",
+        "کیمرہ" to "camera", "कैमरा" to "camera",
+        "ٹارچ" to "torch", "टॉर्च" to "torch", "बत्ती" to "torch", "بتی" to "torch",
+        "جلاؤ" to "jalao", "जलाओ" to "jalao", "چلاؤ" to "kholo", "चलाओ" to "kholo",
+        "کھولو" to "kholo", "खोलो" to "kholo", "کھول دو" to "kholo", "खोल दो" to "kholo",
+        "بند کرو" to "band karo", "बंद करो" to "band karo", "بند" to "band", "बंद" to "band",
+        "بجھاؤ" to "bujao", "बुझाओ" to "bujao",
+        "کال" to "call", "कॉल" to "call",
+        "پیغام" to "message", "میسج" to "message", "मैसेज" to "message", "संदेश" to "message",
+        "بھیجو" to "bhejo", "भेजो" to "bhejo",
+        "لکھو" to "likho", "लिखो" to "likho",
+        "نیچے" to "neeche", "नीचे" to "neeche", "اوپر" to "upar", "ऊपर" to "upar",
+        "واپس" to "wapas", "वापस" to "wapas",
+        "اسکرین" to "screen", "स्क्रीन" to "screen",
+        "دیکھو" to "dekho", "देखो" to "dekho", "پڑھو" to "parho", "पढ़ो" to "parho",
+        "بتاؤ" to "batao", "बताओ" to "batao",
+        "پہیلی" to "paheli", "पहेली" to "paheli",
+        "لطیفہ" to "latifa", "चुटकुला" to "latifa", "ہنساؤ" to "hasao", "हंसाओ" to "hasao",
+        "گانا" to "gaana", "गाना" to "gaana", "نعت" to "naat", "नात" to "naat",
+        "کوڈنگ" to "coding", "कोडिंग" to "coding", "کوڈ لکھو" to "code likho",
+        "سیکھو" to "seekho", "सीखो" to "seekho", "یاد رکھو" to "yaad rakho", "याद रखो" to "yaad rakho",
+        "ربیعہ" to "rabiya", "रबिया" to "rabiya", "علی" to "ali", "अली" to "ali",
+        "بلاؤ" to "bulao", "बुलाओ" to "bulao", "بات" to "baat", "बात" to "baat",
+        "دباؤ" to "dabao", "दबाओ" to "dabao",
+        "ٹائمر" to "timer", "टाइमर" to "timer", "الارم" to "alarm", "अलार्म" to "alarm",
+        "رک جاؤ" to "ruk jao", "रुक जाओ" to "ruk jao", "سو جاؤ" to "so jao", "सो जाओ" to "so jao",
+        "ٹھیک ہے نا" to "theek hai na", "ठीक है ना" to "theek hai na",
+        "ذرا" to "zara", "ज़रा" to "zara", "بھائی" to "bhai", "भाई" to "bhai",
+        "پانچ" to "paanch", "पांच" to "paanch", "دس" to "das", "दस" to "das",
+        "ایک" to "ek", "एक" to "ek", "دو" to "do", "दो" to "do",
+        "تین" to "teen", "तीन" to "teen", "چار" to "chaar", "चार" to "chaar"
+    )
+
+    private fun clean(raw: String): String {
+        var s = raw.lowercase()
+        for ((from, to) in scriptWords) s = s.replace(from, to)
+        return s
             .replace(Regex("[.,!?]"), " ")
             .replace(Regex("\\s+"), " ")
             .trim()
@@ -46,10 +93,10 @@ object CommandParser {
             .replace("kol do", "kholo").replace("khol do", "kholo")
             .replace("kro", "karo").replace("msg", "message")
             .replace("zara ", "").replace("please ", "").replace("bhai ", "")
-            .replace("ali ", "").replace("rabiya ", "")
             .replace("theek hai na", "").replace("na ", " ")
             .replace("batti", "torch").replace("light", "torch")
             .replace("chalao", "kholo").replace("on karo", "jalao")
+    }
 
     fun parse(rawInput: String): AliCommand {
         val s = clean(rawInput)

@@ -8,6 +8,7 @@ import android.content.pm.PackageManager
 import android.hardware.camera2.CameraManager
 import android.media.projection.MediaProjectionManager
 import android.net.Uri
+import android.media.MediaPlayer
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -66,9 +67,7 @@ class MainActivity : AppCompatActivity() {
                 this, arrayOf(Manifest.permission.RECORD_AUDIO), REQ_MIC
             )
         }
-        handler.postDelayed({
-            voice.speak(getString(R.string.greeting_ali))
-        }, 800)
+        handler.postDelayed({ playClip(R.raw.ali_salam) }, 800)
     }
 
     override fun onDestroy() {
@@ -83,7 +82,16 @@ class MainActivity : AppCompatActivity() {
         titleText.text = if (rabiya) "RABIYA" else "ALI"
         val greeting = getString(if (rabiya) R.string.greeting_rabiya else R.string.greeting_ali)
         statusText.text = greeting
-        voice.speak(greeting)
+        playClip(if (rabiya) R.raw.rabiya_salam else R.raw.ali_salam)
+    }
+
+    // Asli Muse kahani wali awaaz ke clip
+    private fun playClip(resId: Int) {
+        try {
+            val mp = MediaPlayer.create(this, resId)
+            mp?.setOnCompletionListener { it.release() }
+            mp?.start()
+        } catch (e: Exception) { }
     }
 
     private fun say(text: String) {

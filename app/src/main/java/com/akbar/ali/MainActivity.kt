@@ -20,6 +20,7 @@ import android.speech.RecognitionListener
 import android.speech.RecognizerIntent
 import android.speech.SpeechRecognizer
 import android.widget.Button
+import android.widget.EditText
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
@@ -68,6 +69,11 @@ class MainActivity : AppCompatActivity() {
             ActivityCompat.requestPermissions(
                 this, arrayOf(Manifest.permission.RECORD_AUDIO), REQ_MIC
             )
+        }
+        val commandInput = findViewById<EditText>(R.id.commandInput)
+        findViewById<Button>(R.id.sendButton).setOnClickListener {
+            val text = commandInput.text.toString().trim()
+            if (text.isNotEmpty()) { statusText.text = "Tum ne likha: $text"; execute(CommandParser.parse(text)); commandInput.text.clear() }
         }
         handler.postDelayed({ playClip(R.raw.ali_salam) }, 800)
         // Kaam ke waqt chota gola: overlay ijazat ho to shuru karo

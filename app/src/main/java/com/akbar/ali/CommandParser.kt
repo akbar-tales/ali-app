@@ -45,6 +45,11 @@ object CommandParser {
             .replace("watsap", "whatsapp").replace("whats app", "whatsapp")
             .replace("kol do", "kholo").replace("khol do", "kholo")
             .replace("kro", "karo").replace("msg", "message")
+            .replace("zara ", "").replace("please ", "").replace("bhai ", "")
+            .replace("ali ", "").replace("rabiya ", "")
+            .replace("theek hai na", "").replace("na ", " ")
+            .replace("batti", "torch").replace("light", "torch")
+            .replace("chalao", "kholo").replace("on karo", "jalao")
 
     fun parse(rawInput: String): AliCommand {
         val s = clean(rawInput)
@@ -96,6 +101,10 @@ object CommandParser {
             return AliCommand.WhatsAppMessage(number, msg)
         }
 
+        // App ka naam aye to khol do, jaise bhi bolo
+        for (app in listOf("whatsapp","youtube","facebook","instagram","tiktok","capcut","chrome","gallery","settings","camera")) {
+            if (s.contains(app) && !s.contains("message")) return AliCommand.OpenApp(app)
+        }
         // Likhna: "likho <baat>"
         if (s.startsWith("likho ") || s.startsWith("type karo ")) {
             val text = s.removePrefix("likho ").removePrefix("type karo ").trim()
